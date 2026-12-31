@@ -134,7 +134,7 @@
         music.classList.add('show');
         song.play().catch(updateMusic);
         if (context && !reduced && !active) { active = true; resize(); burst(); requestAnimationFrame(animate); }
-        letter.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+        window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
       });
       music.addEventListener('click', () => {
         if (song.paused) song.play().catch(updateMusic);

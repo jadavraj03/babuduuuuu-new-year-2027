@@ -8,7 +8,7 @@
   <style>
     :root { color-scheme: dark; --ink: #fff3ef; --muted: #d7bec6; --rose: #ff9fac; --gold: #f7d8a2; }
     * { box-sizing: border-box; }
-    html { min-height: 100%; background: #100b20; }
+    html { min-height: 100%; background: #100b20; overflow-anchor: none; }
     body { margin: 0; min-height: 100vh; color: var(--ink); font-family: Georgia, "Times New Roman", serif; background: radial-gradient(ellipse at 50% 0%, #492641 0, #21152f 34%, #100b20 75%); }
     body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 18% 24%, #fff8 0 1px, transparent 2px), radial-gradient(circle at 78% 12%, #fff9 0 1px, transparent 2px), radial-gradient(circle at 89% 43%, #fff7 0 1px, transparent 2px), radial-gradient(circle at 12% 65%, #fff7 0 1px, transparent 2px); background-size: 210px 280px, 250px 320px, 290px 240px, 310px 350px; opacity: .6; }
     #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -90,6 +90,9 @@
       let lastBurst = 0;
       let active = false;
 
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+
       function resize() {
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = window.innerWidth * ratio;
@@ -129,12 +132,13 @@
       open.addEventListener('click', () => {
         letter.hidden = false;
         letter.classList.add('visible');
-        open.hidden = true;
-        document.querySelector('.hint').hidden = true;
+        open.style.visibility = 'hidden';
+        document.querySelector('.hint').style.visibility = 'hidden';
         music.classList.add('show');
         song.play().catch(updateMusic);
         if (context && !reduced && !active) { active = true; resize(); burst(); requestAnimationFrame(animate); }
-        window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => window.scrollTo(0, 0));
       });
       music.addEventListener('click', () => {
         if (song.paused) song.play().catch(updateMusic);
